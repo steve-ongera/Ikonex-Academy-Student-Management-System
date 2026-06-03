@@ -9,12 +9,12 @@ import Reports from './pages/Reports/Reports';
 import './styles/global.css';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: '⊞' },
-  { to: '/streams', label: 'Streams', icon: '🏫' },
-  { to: '/students', label: 'Students', icon: '👤' },
-  { to: '/subjects', label: 'Subjects', icon: '📚' },
-  { to: '/scores', label: 'Scores', icon: '📝' },
-  { to: '/reports', label: 'Reports', icon: '📊' },
+  { to: '/', label: 'Dashboard', icon: 'bi-house-door-fill' },
+  { to: '/streams', label: 'Streams', icon: 'bi-diagram-3-fill' },
+  { to: '/students', label: 'Students', icon: 'bi-person-vcard-fill' },
+  { to: '/subjects', label: 'Subjects', icon: 'bi-journal-bookmark-fill' },
+  { to: '/scores', label: 'Scores', icon: 'bi-clipboard-data-fill' },
+  { to: '/reports', label: 'Reports', icon: 'bi-file-earmark-bar-graph-fill' },
 ];
 
 export default function App() {
@@ -23,26 +23,36 @@ export default function App() {
       <div className="app-shell">
         <aside className="sidebar">
           <div className="sidebar-brand">
-            <span className="brand-icon">🎓</span>
+            <span className="brand-icon">
+              <i className="bi bi-mortarboard-fill"></i>
+            </span>
+
             <div>
               <div className="brand-title">Ikonex</div>
               <div className="brand-sub">Academy</div>
             </div>
           </div>
+
           <nav className="sidebar-nav">
             {NAV_ITEMS.map(({ to, label, icon }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
-                className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
+                className={({ isActive }) =>
+                  `nav-item${isActive ? ' active' : ''}`
+                }
               >
-                <span className="nav-icon">{icon}</span>
+                <span className="nav-icon">
+                  <i className={`bi ${icon}`}></i>
+                </span>
+
                 <span>{label}</span>
               </NavLink>
             ))}
           </nav>
         </aside>
+
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -52,7 +62,7 @@ export default function App() {
             <Route path="/subjects" element={<Subjects />} />
             <Route path="/scores" element={<Scores />} />
             <Route path="/reports" element={<Reports />} />
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </div>
